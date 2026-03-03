@@ -1,6 +1,6 @@
-# 🎬 Dragon Movie Player
+# 🎬 Movie Player
 
-A modern HTML5 video player with advanced skip functionality for the Dragon 2025 movie.
+A modern HTML5 video player with advanced skip functionality that works locally and on GitHub Pages.
 
 ## ✨ Features
 
@@ -19,17 +19,31 @@ A modern HTML5 video player with advanced skip functionality for the Dragon 2025
 
 ## 🚀 How to Use
 
-1. **Place your video file** in the same folder as `dragon_player.html`
-2. **Rename your video file** to: `Dragon.2025.1080p.HEVC.WEB-DL.Hindi.5.1-Tamil.5.1.ESub.x265-HDHub4u.Ms.mkv`
-3. **Open `dragon_player.html`** in your web browser
-4. **Enjoy watching** with precise skip controls!
+1. Open the player in your browser (`index.html` or `dragon_player.html`)
+2. Click **Choose Video File**
+3. Select any supported video file from your computer
+4. Use buttons or keyboard shortcuts for playback and skip controls
+
+## 🌐 Deploy on GitHub Pages
+
+1. Push this folder to a GitHub repository
+2. In GitHub, open **Settings → Pages**
+3. Under **Build and deployment**, set:
+  - **Source**: Deploy from a branch
+  - **Branch**: `main` (root)
+4. Save and wait for deployment
+5. Open: `https://<your-username>.github.io/<your-repo>/`
+
+Notes:
+- `index.html` is the GitHub Pages entry point and redirects to `dragon_player.html`
+- Due to browser security, hosted pages cannot auto-load videos from your local disk; select a file each time
 
 ## 📁 Project Structure
 
 ```
 chrome_players/
+├── index.html                 # GitHub Pages entry point
 ├── dragon_player.html          # Main video player
-├── Dragon.2025...mkv          # Your video file (not tracked in git)
 └── .gitignore                 # Excludes large video files
 ```
 
@@ -38,14 +52,14 @@ chrome_players/
 - Watching long movies with precise seeking
 - Educational content review
 - Any video where you need quick 5-second jumps
-- Dragon 2025 movie viewing experience
+- Personal/local video playback with precise seeking
 
 ## 🔧 Technical Details
 
 - **Pure HTML5/CSS/JavaScript** - No external dependencies
 - **Cross-browser compatible** - Works in Chrome, Firefox, Edge
 - **Responsive design** - Adapts to different screen sizes
-- **File-based** - No server required, works offline
+- **Browser-friendly** - Works offline and can be hosted on GitHub Pages
 
 ---
 
