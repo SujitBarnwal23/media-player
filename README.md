@@ -19,7 +19,7 @@ A modern HTML5 video player with advanced skip functionality that works locally 
 
 ## 🚀 How to Use
 
-1. Open the player in your browser (`index.html` or `dragon_player.html`)
+1. Open the player in your browser (`index.html`)
 2. Click **Choose Video File**
 3. Select any supported video file from your computer
 4. Use buttons or keyboard shortcuts for playback and skip controls
@@ -35,7 +35,7 @@ A modern HTML5 video player with advanced skip functionality that works locally 
 5. Open: `https://<your-username>.github.io/<your-repo>/`
 
 Notes:
-- `index.html` is the GitHub Pages entry point and redirects to `dragon_player.html`
+- `index.html` is the GitHub Pages entry point and contains the full player directly
 - Due to browser security, hosted pages cannot auto-load videos from your local disk; select a file each time
 
 ## 📁 Project Structure
@@ -43,7 +43,6 @@ Notes:
 ```
 chrome_players/
 ├── index.html                 # GitHub Pages entry point
-├── dragon_player.html          # Main video player
 └── .gitignore                 # Excludes large video files
 ```
 
