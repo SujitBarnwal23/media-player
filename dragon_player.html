@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dragon Movie Player</title>
+    <title>Movie Player</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -156,7 +156,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>🐉 Dragon Movie Player</h1>
+        <h1>🎬 Movie Player</h1>
         
         <div class="error" id="errorMessage"></div>
         <div class="success" id="successMessage"></div>
@@ -168,14 +168,13 @@
             <input type="file" id="videoFile" accept="video/*,.mkv,.avi,.mov,.wmv,.flv,.webm,.mp4,.m4v,.3gp,.ogv">
             
             <div style="margin-top: 15px;">
-                <strong>🎬 Currently Loading:</strong> Dragon.2025.1080p.HEVC.WEB-DL.Hindi.5.1-Tamil.5.1.ESub.x265-HDHub4u.Ms.mkv
+                <strong>🎬 Current File:</strong> <span id="currentFileName">Default video</span>
             </div>
         </div>
 
         <div class="video-container">
             <video id="videoPlayer" controls>
-                <source src="Dragon.2025.1080p.HEVC.WEB-DL.Hindi.5.1-Tamil.5.1.ESub.x265-HDHub4u.Ms.mkv" type="video/x-matroska">
-                <p>Your browser does not support the video tag or MKV format.</p>
+                <p>Your browser does not support the video tag.</p>
             </video>
             
             <div class="controls">
@@ -199,7 +198,7 @@
                 <div><strong>Current Time:</strong> <span id="currentTime">0:00</span></div>
                 <div><strong>Duration:</strong> <span id="duration">0:00</span></div>
                 <div><strong>Volume:</strong> <span id="volume">100%</span></div>
-                <div><strong>Status:</strong> <span id="videoStatus">Loading Dragon movie...</span></div>
+                <div><strong>Status:</strong> <span id="videoStatus">No video loaded</span></div>
             </div>
         </div>
     </div>
@@ -218,6 +217,7 @@
         const durationSpan = document.getElementById('duration');
         const volumeSpan = document.getElementById('volume');
         const videoStatusSpan = document.getElementById('videoStatus');
+        const currentFileNameSpan = document.getElementById('currentFileName');
         const errorMessage = document.getElementById('errorMessage');
         const successMessage = document.getElementById('successMessage');
 
@@ -245,6 +245,16 @@
         function hideMessages() {
             errorMessage.style.display = 'none';
             successMessage.style.display = 'none';
+        }
+
+        function updateCurrentFileName() {
+            const src = videoPlayer.currentSrc || videoPlayer.src || '';
+            if (!src) {
+                currentFileNameSpan.textContent = 'No file selected';
+                return;
+            }
+            const fileName = src.split('/').pop().split('\\').pop();
+            currentFileNameSpan.textContent = decodeURIComponent(fileName || 'Current video');
         }
 
         function updateVideoInfo() {
@@ -336,6 +346,7 @@
                 videoPlayer.src = url;
                 videoPlayer.load();
                 
+                updateCurrentFileName();
                 videoStatusSpan.textContent = `Loading: ${file.name}`;
                 disableControls();
             }
@@ -344,7 +355,7 @@
         // Video event listeners
         videoPlayer.addEventListener('loadstart', () => {
             console.log('🔄 Video loading started');
-            videoStatusSpan.textContent = 'Loading Dragon movie...';
+            videoStatusSpan.textContent = 'Loading video...';
         });
 
         videoPlayer.addEventListener('loadedmetadata', () => {
@@ -357,7 +368,7 @@
             enableControls();
             updateVideoInfo();
             videoStatusSpan.textContent = 'Ready to play';
-            showSuccess('✅ Dragon movie loaded! Skip controls are now active.');
+            showSuccess('✅ Video loaded! Skip controls are now active.');
             setTimeout(hideMessages, 3000);
         });
 
@@ -438,18 +449,16 @@
         // Initialize
         disableControls();
         updateVideoInfo();
+        updateCurrentFileName();
         
         // Make functions global for console testing
         window.skipVideo = skipVideo;
         window.playVideo = playVideo;
         window.pauseVideo = pauseVideo;
         
-        console.log('🐉 Dragon Movie Player Loaded');
-        console.log('💡 Dragon movie should load automatically');
+        console.log('🎬 Movie Player Loaded');
+        console.log('💡 Choose a video file to start playback');
         console.log('💡 Console commands: skipVideo(seconds), playVideo(), pauseVideo()');
-        
-        // Force video load
-        videoPlayer.load();
     </script>
 </body>
 </html>
